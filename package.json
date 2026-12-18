@@ -1,0 +1,14 @@
+{
+  "name": "carepulse-mobile-app",
+  "version": "0.1.0",
+  "description": "Installable mobile-first PWA for offline vitals tracking, medication adherence, and care sync",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "author": "shiva-pvt <gnanashiva9@gmail.com>",
+  "license": "MIT"
+}
