@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <title>CarePulse Mobile</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="app-bar">
+      <div>
+        <h1>CarePulse</h1>
+        <p id="sync-status" class="status">Offline ready</p>
+      </div>
+      <button id="sync-btn" class="touch-btn secondary">Sync (<span id="outbox-count">0</span>)</button>
+    </header>
+
+    <main class="shell">
+      <section class="card" aria-labelledby="vitals-heading">
+        <h2 id="vitals-heading">Quick Vital Log</h2>
+        <form id="vital-form" class="touch-form">
+          <select id="vital-type" aria-label="Vital type">
+            <option value="heart_rate">Heart Rate (bpm)</option>
+            <option value="spo2">SpO2 (%)</option>
+            <option value="temp_c">Temperature (°C)</option>
+          </select>
+          <input type="number" step="0.1" id="vital-value" placeholder="Value" required />
+          <button type="submit" class="touch-btn primary">Log Vital</button>
+        </form>
+        <ul id="vitals-list" class="feed"></ul>
+      </section>
+
+      <section class="card" aria-labelledby="meds-heading">
+        <h2 id="meds-heading">Medications</h2>
+        <form id="med-form" class="touch-form">
+          <input type="text" id="med-name" placeholder="Medication" required />
+          <input type="text" id="med-dosage" placeholder="Dosage" required />
+          <input type="time" id="med-schedule" value="08:00" required />
+          <button type="submit" class="touch-btn primary">Add</button>
+        </form>
+        <ul id="meds-list" class="feed"></ul>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <a href="#vitals-heading" class="nav-item">Vitals</a>
+      <a href="#meds-heading" class="nav-item">Medications</a>
+    </nav>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
