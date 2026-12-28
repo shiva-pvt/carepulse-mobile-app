@@ -137,6 +137,10 @@ export class CarePulseStore {
     return [...this.state.vitals];
   }
 
+  getVitalsByType(type) {
+    return this.state.vitals.filter((v) => v.type === type);
+  }
+
   getMedications() {
     return [...this.state.medications];
   }

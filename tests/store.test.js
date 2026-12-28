@@ -18,6 +18,8 @@ test('CarePulseStore logs vitals, tracks medications, and persists across reload
   // Rehydrate from the same storage adapter
   const reloaded = new CarePulseStore({ storage });
   assert.equal(reloaded.getVitals().length, 1);
+  assert.equal(reloaded.getVitalsByType('heart_rate').length, 1);
+  assert.equal(reloaded.getVitalsByType('spo2').length, 0);
   assert.equal(reloaded.getMedications().length, 1);
   assert.equal(reloaded.getPendingOutbox().length, 3);
 });
