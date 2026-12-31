@@ -22,6 +22,9 @@ test('CarePulseStore logs vitals, tracks medications, and persists across reload
   assert.equal(reloaded.getVitalsByType('spo2').length, 0);
   assert.equal(reloaded.getMedications().length, 1);
   assert.equal(reloaded.getPendingOutbox().length, 3);
+  assert.equal(reloaded.removeMedication(med.id), true);
+  assert.equal(reloaded.removeMedication(med.id), false);
+  assert.equal(reloaded.getMedications().length, 0);
 });
 
 test('CarePulseStore flushes outbox only when sync transport succeeds', async () => {

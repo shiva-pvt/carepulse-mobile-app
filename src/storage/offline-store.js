@@ -145,6 +145,16 @@ export class CarePulseStore {
     return [...this.state.medications];
   }
 
+  removeMedication(medId) {
+    const idx = this.state.medications.findIndex((m) => m.id === medId);
+    if (idx === -1) {
+      return false;
+    }
+    this.state.medications.splice(idx, 1);
+    this._persist();
+    return true;
+  }
+
   getPendingOutbox() {
     return [...this.state.outbox];
   }
